@@ -49,8 +49,9 @@ function Crate({ name, image }: { name: string; image: string }) {
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-field text-white" aria-labelledby="top">
-      <div className="mx-auto grid max-w-[90rem] lg:min-h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-        <div className="self-center px-4 pb-8 pt-10 sm:px-6 lg:py-16 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] lg:pr-6">
+      {/* The first column is the page margin, so the text starts under the logo at any width and the stall gets the rest. */}
+      <div className="grid lg:min-h-[36rem] lg:grid-cols-[max(0px,calc(50%-36rem))_33rem_minmax(0,1fr)]">
+        <div className="self-center px-4 pb-8 pt-10 sm:px-6 lg:col-start-2 lg:py-16">
           <h1 id="top" className="title text-[2.7rem] sm:text-6xl xl:text-[4.4rem]">Fresh from the farm, at the farmer’s price</h1>
           <p className="mt-4 max-w-md text-xl leading-normal text-[#d9eeda]">Vegetables, milk, grains and spices from the people who grow them.</p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -60,7 +61,7 @@ function Hero() {
         </div>
         {/* The stall runs off the edges, so it looks like there is more of it. */}
         <div className="relative max-lg:h-[25rem] max-sm:h-[21.5rem]">
-          <div className="absolute left-1/2 top-3 grid w-[116%] -translate-x-1/2 -rotate-3 grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:-top-6 lg:left-4 lg:w-[116%] lg:translate-x-0">
+          <div className="absolute left-1/2 top-3 grid w-[116%] -translate-x-1/2 -rotate-3 grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:-top-6 lg:left-4 lg:w-[116%] lg:translate-x-0 lg:grid-cols-3 xl:grid-cols-4 min-[2560px]:grid-cols-5">
             {STALL.map((item) => <Crate key={item.name} {...item} />)}
           </div>
         </div>
@@ -180,7 +181,7 @@ function Farmers() {
 function Sell() {
   return (
     <section className="mt-20 bg-[#f8e2b8] text-[#1d3323] sm:mt-24" aria-labelledby="sell">
-      <div className="mx-auto grid max-w-[90rem] items-stretch lg:grid-cols-2">
+      <div className="mx-auto grid max-w-[90rem] items-stretch lg:grid-cols-2 min-[1441px]:max-w-6xl min-[1441px]:px-6">
         <img src={farmer} alt="A farmer handing a crate of tomatoes to a customer at a market stall" width={900} height={900} loading="lazy" className="h-72 w-full object-cover object-[50%_60%] sm:h-96 lg:h-full lg:max-h-[34rem]" />
         <div className="self-center px-4 py-12 sm:px-6 lg:px-16">
           <h2 id="sell" className="title-2">Grow something? Sell it here.</h2>
