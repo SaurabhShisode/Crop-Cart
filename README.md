@@ -16,18 +16,44 @@
 
 ## Key Features
 
-* Location-Based Crop Listings  
-  - Users can browse fresh produce from nearby farmers.
-* Google Login + JWT  
-  - Secure authentication using Firebase and JWT-based backend verification.
-* Persistent Cart  
-  - Cart data saved using localStorage for a smooth shopping experience.
-* Chat System  
-  - Real-time messaging between users and farmers.
-* Crop Ordering System  
-  - Place and manage orders easily.
-* Fully Responsive  
-  - Optimized for mobile, tablet, and desktop views.
+* Shop  
+  - Search in English or Hindi, filter by type, season, price drops and pincode, and see farms near you or on a map.
+* Shop by dish  
+  - Pick a dish, or type any dish, and add everything for it that is on sale today.
+* Crop and farmer pages  
+  - Past prices, harvest months, ratings from people who bought the crop, and a public page for every farmer.
+* Cart and checkout  
+  - The cart works before signing in and is kept after. Prices and stock are checked again when the order is placed.
+* Orders  
+  - Follow an order from placed to delivered, cancel it before it is packed, download the invoice, rate it or order it again.
+* Farmer desk  
+  - A picking list for today, orders to pack and send out, quick price and stock changes, earnings and a PDF report.
+* Google or email sign-in  
+  - Firebase for Google accounts, JWT for the API.
+* Light and dark, phone and desktop
+
+## Run it on your computer
+
+The API lives in its own repository, `Crop-Cart-Backend`. Its demo mode keeps everything in memory, with sample farmers, crops and orders, and needs no keys.
+
+```bash
+# in Crop-Cart-Backend
+npm install
+npm run demo
+
+# in Crop-Cart/client
+npm install
+npm run dev
+```
+
+Settings go in `client/.env.local`:
+
+| Name | What for |
+|---|---|
+| `VITE_API_URL` | Address of the API. `http://localhost:5000` for the demo server; the live API when left out |
+| `VITE_FIREBASE_*` | Google sign-in |
+| `VITE_GOOGLE_MAPS_API_KEY` | Map, area names and road times |
+| `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | Photos farmers upload |
 
 ## Tech Stack
 

@@ -1,80 +1,223 @@
-
-
-
-@import '@fortawesome/fontawesome-free/css/all.min.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+:root {
+  color-scheme: light;
+  --paper: 255 255 255;
+  --card: 255 255 255;
+  --sunk: 243 247 236;
+  --line: 224 231 215;
+  --ink: 22 38 26;
+  --muted: 84 99 86;
+  --brand: 15 118 60;
+  --on-brand: 255 255 255;
+  --tint: 226 243 219;
+  --warn: 196 52 28;
+  /* The big green areas: the front page, the footer. */
+  --field: 11 87 48;
+  --mark: 15 118 60;
 }
-.scrollbar-hide {
-  -ms-overflow-style: none; 
-  scrollbar-width: none;    
+
+.dark {
+  color-scheme: dark;
+  --paper: 16 24 18;
+  --card: 23 33 26;
+  --sunk: 31 43 34;
+  --line: 48 64 52;
+  --ink: 239 246 236;
+  --muted: 162 178 163;
+  --brand: 104 211 126;
+  --on-brand: 8 28 14;
+  --tint: 30 62 40;
+  --warn: 255 138 110;
+  --field: 10 58 34;
+  --mark: 47 172 102;
 }
-@keyframes scroll-slow {
-  0% {
-    transform: translateX(0);
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    position: relative;
   }
-  100% {
-    transform: translateX(-50%);
+  body {
+    @apply bg-paper font-sans text-[17px] leading-normal text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 2px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: rgb(var(--brand) / 0.25);
   }
 }
 
-.animate-scroll-slow {
-  animation: scroll-slow 40s linear infinite;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .title {
+    @apply font-title font-bold leading-[1.08] tracking-[-0.01em];
+  }
+  .title-1 {
+    @apply title text-4xl sm:text-[2.75rem];
+  }
+  .title-2 {
+    @apply title text-[1.8rem] sm:text-4xl;
+  }
+
+  /* Prices and counts, so columns of them line up. */
+  .num {
+    @apply font-semibold tabular-nums;
+  }
+
+  /* The card stuck into a crate at the market, with the price on it. */
+  .price-card {
+    @apply rounded-md bg-[#ffdb4d] font-title font-bold leading-none text-[#16261a];
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 font-semibold leading-none transition-colors;
+  }
+  .btn:disabled {
+    @apply opacity-50;
+  }
+  .btn-main {
+    @apply btn bg-brand text-on-brand;
+  }
+  .btn-main:hover:not(:disabled) {
+    @apply bg-brand/90;
+  }
+  .btn-soft {
+    @apply btn border border-line bg-card text-ink;
+  }
+  .btn-soft:hover:not(:disabled) {
+    @apply border-muted bg-sunk;
+  }
+  .btn-quiet {
+    @apply btn px-3 text-ink;
+  }
+  .btn-quiet:hover:not(:disabled) {
+    @apply bg-sunk;
+  }
+  .btn-danger {
+    @apply btn border border-warn/50 text-warn;
+  }
+  .btn-danger:hover:not(:disabled) {
+    @apply bg-warn/10;
+  }
+  .btn-icon {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors;
+  }
+  .btn-icon:hover {
+    @apply bg-sunk;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-line bg-card px-3 py-2 text-[17px] text-ink transition-colors placeholder:text-muted/90;
+  }
+  .field:hover {
+    @apply border-muted;
+  }
+  .field:focus {
+    @apply border-brand;
+    outline: 3px solid rgb(var(--brand) / 0.2);
+    outline-offset: 0;
+  }
+  .label {
+    @apply mb-1 block font-semibold;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line bg-card;
+  }
+
+  .chip {
+    @apply inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-card px-4 text-base font-medium transition-colors;
+  }
+  @media (pointer: coarse) {
+    .chip {
+      min-height: 44px;
+    }
+  }
+  .chip:hover {
+    @apply border-muted;
+  }
+  .chip[aria-pressed='true'],
+  .chip[aria-selected='true'] {
+    @apply border-brand bg-brand text-on-brand;
+  }
+
+  .tag {
+    @apply inline-flex items-center whitespace-nowrap rounded-md bg-sunk px-1.5 text-sm font-medium leading-6 text-muted;
+  }
+  .tag-good {
+    @apply tag bg-tint text-brand;
+  }
+  .tag-warn {
+    @apply tag bg-warn/10 text-warn;
+  }
+
+  .link {
+    @apply font-semibold text-brand underline decoration-1 underline-offset-4;
+  }
+  .link:hover {
+    @apply decoration-2;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-sunk;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-.input-field {
-  @apply w-full p-3 rounded-lg border border-gray-300 shadow-sm 
-    focus:outline-none focus:ring-2 focus:ring-green-500 
-    placeholder-gray-400 transition bg-white;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.fade-in {
+  animation: fade-in 0.2s ease-out backwards;
 }
 
-@keyframes marquee {
-  0% {
+@keyframes slide-in {
+  from {
     transform: translateX(100%);
   }
-  100% {
-    transform: translateX(-100%);
+}
+.slide-in {
+  animation: slide-in 0.2s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-.animate-marquee {
-  display: inline-block;
-  animation: marquee 40s linear infinite;
-}
-.custom-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-.custom-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.15);
-  border-radius: 4px;
-}
-.custom-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -400px 0;
-  }
-  100% {
-    background-position: 400px 0;
-  }
-}
-
-.skeleton {
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 37%, #e5e7eb 63%);
-  background-size: 800px 100%;
-  animation: shimmer 1.6s ease-in-out infinite;
-  border-radius: 8px;
-}
-
-.skeleton-dark {
-  background: linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.15) 37%, rgba(255,255,255,0.08) 63%);
-  background-size: 800px 100%;
-  animation: shimmer 1.6s ease-in-out infinite;
-  border-radius: 8px;
 }
